@@ -1,0 +1,245 @@
+[
+  {
+    "game": "pulse",
+    "level": 1,
+    "player": "URL-EvoBot",
+    "ticks": 204,
+    "parts": 2,
+    "sol": "A:56,223,81,421;C:258,380,44,214",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "pulse",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 226,
+    "parts": 5,
+    "sol": "B:164,287,224,401;C:74,194,168,415;C:169,317,145,326;C:183,293,161,197;A:39,228,182,421",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "pulse",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 307,
+    "parts": 5,
+    "sol": "A:162,357,60,334;C:156,337,85,184;C:59,259,203,361;B:209,326,240,246;B:66,349,145,210",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "orbit",
+    "level": 1,
+    "player": "URL-EvoBot",
+    "ticks": 108,
+    "parts": 1,
+    "sol": "V:194,197",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "orbit",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 184,
+    "parts": 4,
+    "sol": "R:205,420;A:629,84;A:525,146;A:515,244",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "orbit",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 251,
+    "parts": 5,
+    "sol": "V:596,337;R:303,125;A:492,69;A:263,297;V:410,339",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "spore",
+    "level": 1,
+    "player": "URL-EvoBot",
+    "ticks": 108,
+    "parts": 2,
+    "sol": "P:222,264;S:230,280",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "spore",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 118,
+    "parts": 2,
+    "sol": "P:182,277;X:179,244",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "spore",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 141,
+    "parts": 4,
+    "sol": "P:179,281;X:216,382;P:99,396;X:168,264",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "swarm",
+    "level": 1,
+    "player": "URL-EvoBot",
+    "ticks": 198,
+    "parts": 1,
+    "sol": "S:86,256,179,319",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "swarm",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 305,
+    "parts": 1,
+    "sol": "S:192,351,210,311",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "swarm",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 331,
+    "parts": 2,
+    "sol": "S:57,197,39,164;S:165,182,96,183",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "wave",
+    "level": 1,
+    "player": "URL-EvoBot",
+    "ticks": 176,
+    "parts": 2,
+    "sol": "E:182,408;M:149,397,277,136",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "wave",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 140,
+    "parts": 2,
+    "sol": "E:246,44;L:186,44",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "wave",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 125,
+    "parts": 3,
+    "sol": "E:450,236;L:467,338;L:238,251",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "cyber",
+    "level": 1,
+    "player": "URL-EvoBot",
+    "ticks": 425,
+    "parts": 2,
+    "sol": "W:91,379,235,282;W:32,303,276,154",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "cyber",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 433,
+    "parts": 3,
+    "sol": "W:262,289,108,404;I:163,289,219,408;W:251,187,48,226",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "cyber",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 316,
+    "parts": 6,
+    "sol": "N:244,373;I:122,180,128,321;W:47,249,233,288;I:136,345,108,69;W:101,298,271,134;I:226,143,90,202",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "alchemy",
+    "level": 1,
+    "player": "URL-EvoBot",
+    "ticks": 345,
+    "parts": 4,
+    "sol": "F:256,360;C:327,52;F:433,340;C:597,49",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "alchemy",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 333,
+    "parts": 6,
+    "sol": "F:442,343;P:117,68,383,380;C:531,219;C:354,139;F:288,426;P:401,288,447,319",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "alchemy",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 378,
+    "parts": 4,
+    "sol": "F:110,175;P:261,34,525,410;F:345,423;C:611,34",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "rune",
+    "level": 1,
+    "player": "URL-EvoBot",
+    "ticks": 94,
+    "parts": 5,
+    "sol": "S:163,347;S:157,356;T:219,309;C:71,157;C:235,240",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "rune",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 261,
+    "parts": 4,
+    "sol": "T:90,236;C:196,150;S:245,356;C:196,258",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "rune",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 241,
+    "parts": 3,
+    "sol": "C:158,270;T:157,212;C:144,256",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "sling",
+    "level": 1,
+    "player": "Human-Trebuchet",
+    "ticks": 168,
+    "parts": 3,
+    "sol": "R:105,310,255,230;W:255,230;S:105,310,120,385",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "sling",
+    "level": 2,
+    "player": "URL-EvoBot",
+    "ticks": 140,
+    "parts": 6,
+    "sol": "S:98,352,192,209;R:217,161,211,386;W:218,158;S:125,393,144,352;R:269,173,215,200;W:221,238",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+    "game": "sling",
+    "level": 3,
+    "player": "URL-EvoBot",
+    "ticks": 107,
+    "parts": 3,
+    "sol": "S:167,278,158,229;W:83,178;R:50,217,198,324",
+    "verifiedAt": "2026-12-16T00:00:00Z"
+  }
+]

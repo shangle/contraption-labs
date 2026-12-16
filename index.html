@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contraption Labs — 9 Emergent Social Game Prototypes</title>
+  <style>
+    :root {
+      --bg: #070b16; --panel: #111827; --panel2: #1e293b; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --win: #34d399; --warn: #fbbf24; --danger: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.4;
+    }
+    header {
+      padding: 12px 18px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #0b1120;
+    }
+    header h1 { margin: 0; font-size: 1.12rem; letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
+    header h1 span.tag { font-size: 0.72rem; background: rgba(56,189,248,0.16); color: var(--accent); padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .header-links { display: flex; gap: 8px; align-items: center; font-size: 0.82rem; }
+    button, .btn {
+      background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 6px; cursor: pointer; font-size: 0.83rem; font-weight: 600;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); background: #263449; }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.primary:hover { background: #0369a1; }
+    button.play-btn { background: #059669; border-color: #34d399; color: #fff; min-width: 112px; font-size: 0.9rem; }
+    button.play-btn.running { background: #e11d48; border-color: #fb7185; }
+    button.ai-btn { background: #4f46e5; border-color: #818cf8; color: #fff; }
+
+    /* 9-Prototype Switcher */
+    .game-grid {
+      display: grid; grid-template-columns: repeat(9, minmax(105px, 1fr));
+      gap: 6px; padding: 10px 18px; background: #090f1d; border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .game-tab {
+      text-align: left; padding: 7px 9px; border-radius: 7px; background: var(--panel);
+      border: 1px solid #1f2937; cursor: pointer;
+    }
+    .game-tab.active { border-color: var(--accent); background: rgba(56,189,248,0.13); }
+    .game-tab .gt-name { font-weight: 700; font-size: 0.8rem; color: var(--text); display: block; }
+    .game-tab .gt-sub { font-size: 0.68rem; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Main Workspace */
+    main {
+      max-width: 1320px; margin: 0 auto; padding: 14px 18px;
+      display: grid; grid-template-columns: 804px 1fr; gap: 16px; align-items: start;
+    }
+    @media (max-width: 1160px) { main { grid-template-columns: 1fr; } }
+
+    .stage-card, .side-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    .level-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    .level-pills { display: flex; gap: 6px; align-items: center; }
+    .lvl-pill.active { background: var(--accent); color: #08101f; border-color: var(--accent); }
+    .principle-banner {
+      background: rgba(56,189,248,0.08); border-left: 3px solid var(--accent);
+      padding: 6px 10px; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 8px; border-radius: 0 6px 6px 0;
+    }
+    .hint-line { font-size: 0.82rem; color: #fde68a; margin-bottom: 10px; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; margin-bottom: 9px;
+    }
+    .tool-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tool-btn { display: flex; align-items: center; gap: 6px; padding: 6px 11px; }
+    .tool-btn.active { outline: 2px solid var(--accent); background: #1e293b; }
+    .swatch { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+    .canvas-wrap {
+      position: relative; width: 100%; max-width: 800px; aspect-ratio: 800 / 480;
+      border: 1px solid #334155; border-radius: 8px; overflow: hidden; background: #0b1020;
+    }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+    .status-banner {
+      position: absolute; top: 10px; right: 10px; padding: 5px 11px; border-radius: 6px;
+      font-family: monospace; font-size: 0.82rem; font-weight: 700; pointer-events: none;
+      background: rgba(15,23,42,0.86); border: 1px solid var(--border);
+    }
+    .status-banner.win { border-color: var(--win); color: var(--win); background: rgba(6,78,59,0.9); }
+
+    /* URL DSL & AI Bar */
+    .url-box {
+      margin-top: 10px; display: grid; grid-template-columns: auto 1fr auto auto; gap: 6px; align-items: center;
+    }
+    .url-box label { font-family: monospace; font-size: 0.78rem; color: var(--muted); }
+    .url-box input {
+      background: #090d16; color: #7dd3fc; border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 9px; font-family: monospace; font-size: 0.82rem; width: 100%;
+    }
+    .micro-help { font-size: 0.75rem; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+    /* Sidebar: Leaderboard & AI Telemetry */
+    .side-stack { display: flex; flex-direction: column; gap: 12px; }
+    .side-card h2 { margin: 0 0 8px 0; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center; }
+    .lb-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 6px; }
+    .lb-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+    .lb-table td { padding: 5px 6px; border-bottom: 1px solid rgba(51,65,85,0.45); font-family: monospace; }
+    .badge { font-size: 0.68rem; padding: 1px 5px; border-radius: 4px; background: rgba(52,211,153,0.16); color: var(--win); }
+    .submit-box {
+      margin-top: 10px; padding: 9px; border-radius: 7px; background: rgba(16,185,129,0.09);
+      border: 1px solid rgba(52,211,153,0.35); display: none;
+    }
+    .submit-box.visible { display: block; }
+    .submit-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .submit-row input {
+      flex: 1; min-width: 110px; background: #090d16; color: var(--text);
+      border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; font-size: 0.82rem;
+    }
+    pre#ai-telemetry {
+      background: #080c14; color: #a5f3fc; border: 1px solid #1e293b; border-radius: 6px;
+      padding: 8px; font-size: 0.73rem; max-height: 230px; overflow: auto; margin: 6px 0 0 0;
+    }
+    dialog {
+      background: var(--panel); color: var(--text); border: 1px solid var(--accent);
+      border-radius: 10px; max-width: 560px; width: 92%; padding: 16px;
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.7); }
+    dialog pre { background: #070a12; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 0.75rem; color: #bae6fd; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      ⚙️ Contraption Labs
+      <span class="tag">9 Fantastic Contraption-Inspired Prototypes</span>
+      <span class="tag">URL + AI Playable</span>
+    </h1>
+    <div class="header-links">
+      <button id="btn-share" class="primary" title="Copy playable solution URL">🔗 Share Solution URL</button>
+      <button id="btn-copy-ai" title="Copy level spec & URL DSL prompt for any LLM/Agent">🤖 Copy AI Prompt</button>
+      <button id="btn-sheets-cfg" title="Configure Google Sheets or Gist Leaderboard">📊 Sheets / Gist Setup</button>
+    </div>
+  </header>
+
+  <nav class="game-grid" id="game-tabs" aria-label="9 Game Mechanic Prototypes"></nav>
+
+  <main>
+    <section class="stage-card">
+      <div class="level-bar">
+        <div class="level-pills" id="level-pills"></div>
+        <div style="display:flex; gap:6px;">
+          <button id="btn-ai-watch" class="ai-btn" title="Watch an evolutionary AI solve this level live by mutating the URL!">🤖 Watch AI Solve via URL</button>
+          <button id="btn-load-seed" title="Load verified benchmark solution URL">💡 Load Demo URL</button>
+        </div>
+      </div>
+
+      <div class="principle-banner" id="principle-text"></div>
+      <div class="hint-line" id="hint-text"></div>
+
+      <div class="toolbar">
+        <div class="tool-group" id="tool-buttons"></div>
+        <div class="tool-group">
+          <button id="btn-undo" title="Remove last part (Z)">↩ Undo</button>
+          <button id="btn-clear" title="Clear all parts (C)">🗑 Clear</button>
+          <button id="btn-play" class="play-btn">▶ PLAY (Space)</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="arena" width="800" height="480"></canvas>
+        <div class="status-banner" id="status-banner">EDIT MODE — Place parts in Build Zone</div>
+      </div>
+
+      <div class="url-box">
+        <label for="sol-input">?sol=</label>
+        <input id="sol-input" type="text" spellcheck="false" placeholder="Click/drag in Build Zone or type URL DSL e.g. A:240,180;R:420,260" />
+        <button id="btn-apply-sol">Apply &amp; Run</button>
+      </div>
+      <div class="micro-help">
+        <span id="tool-desc">Select a primitive above. Drag existing endpoints in Edit Mode to tweak; right-click a part to delete it.</span>
+        <span>Keys: <b>1-3</b> Tools · <b>Space</b> Play/Edit · <b>Z</b> Undo</span>
+      </div>
+    </section>
+
+    <aside class="side-stack">
+      <section class="side-card">
+        <h2>
+          <span>🏆 Global URL Leaderboard</span>
+          <span style="font-size:0.72rem; color:var(--muted);" id="lb-source-tag">Live Gist + Verified</span>
+        </h2>
+        <div style="font-size:0.77rem; color:var(--muted); margin-bottom:6px;">
+          Every leaderboard score is a deterministic URL contraption — click <b>▶ Remix</b> to watch &amp; tweak anyone's build!
+        </div>
+
+        <div class="submit-box" id="submit-box">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--win);" id="win-summary">✅ Level Solved!</div>
+          <div class="submit-row">
+            <input id="player-name" type="text" maxlength="20" placeholder="Your handle (e.g. NorthwayFan)" />
+            <button id="btn-submit-local" class="primary">Save &amp; Post</button>
+            <button id="btn-submit-gh" title="Submit cheat-proof Node-verified score via GitHub Action">Verify on GitHub</button>
+          </div>
+        </div>
+
+        <table class="lb-table">
+          <thead>
+            <tr><th>Player</th><th>Ticks</th><th>Parts</th><th>Replay</th></tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </section>
+
+      <section class="side-card">
+        <h2>
+          <span>🧠 AI URL-Player Telemetry</span>
+          <span class="badge">window.CONTRAPTION_AI</span>
+        </h2>
+        <div style="font-size:0.76rem; color:var(--muted);">
+          Visiting <code>?game=&lt;id&gt;&amp;level=&lt;n&gt;&amp;sol=...</code> evaluates deterministically on load and exposes structured state below &amp; in <code>document.title</code> for AI agents:
+        </div>
+        <pre id="ai-telemetry"></pre>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="sheets-modal">
+    <h3 style="margin-top:0;">📊 Live Gist &amp; Google Spreadsheet Leaderboard</h3>
+    <p style="font-size:0.84rem; color:var(--muted);">
+      Out of the box, global scores stream live from our public GitHub Gist (<a id="gist-link" href="#" target="_blank" style="color:var(--accent);">view Gist</a>) and GitHub Actions deterministic URL verifier.
+      Want instant anonymous 1-click writes to a <b>Google Spreadsheet</b> too? Paste a Google Apps Script Web App URL below:
+    </p>
+    <input id="sheet-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%; padding:7px; background:#090d16; color:#fff; border:1px solid var(--border); border-radius:6px; margin-bottom:8px;" />
+    <details style="font-size:0.8rem; margin-bottom:10px;">
+      <summary style="cursor:pointer; color:var(--accent);">Copy 12-line Google Sheets Apps Script (Extensions → Apps Script → Deploy Web App)</summary>
+      <pre>function doGet() {
+  const rows = SpreadsheetApp.getActiveSheet().getDataRange().getValues().slice(1);
+  const out = rows.map(r => ({ game:r[0], level:+r[1], player:r[2], ticks:+r[3], parts:+r[4], sol:r[5] }));
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  SpreadsheetApp.getActiveSheet().appendRow([d.game, d.level, d.player, d.ticks, d.parts, d.sol, new Date()]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+    </details>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button id="btn-save-sheet" class="primary">Save Endpoint</button>
+      <button id="btn-close-modal">Close</button>
+    </div>
+  </dialog>
+
+  <script src="mechanics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

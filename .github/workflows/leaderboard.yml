@@ -1,0 +1,61 @@
+name: Verify URL Score & Update Leaderboard
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  verify:
+    if: startsWith(github.event.issue.title, '[SCORE]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Deterministically verify URL solution
+        id: check
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const E = require("./mechanics.js");
+            const body = process.env.ISSUE_BODY || "";
+            const m = body.match(/```json\s*([\s\S]*?)```/);
+            if (!m) { console.error("Missing JSON block"); process.exit(1); }
+            const sub = JSON.parse(m[1]);
+            const res = E.simulate(sub.game, Number(sub.level) - 1, sub.sol);
+            if (!res.solved) { console.error("Solution did not solve level:", res); process.exit(1); }
+            const lbPath = "./contraption_leaderboard.json";
+            const lb = JSON.parse(fs.readFileSync(lbPath, "utf8"));
+            const entry = {
+              game: sub.game,
+              level: Number(sub.level),
+              player: String(sub.player || "Anon").slice(0, 20),
+              ticks: res.ticks,
+              parts: res.partsCount,
+              sol: res.sol,
+              verifiedAt: new Date().toISOString()
+            };
+            if (!lb.some(x => x.game === entry.game && x.level === entry.level && x.sol === entry.sol)) {
+              lb.push(entry);
+              fs.writeFileSync(lbPath, JSON.stringify(lb, null, 2));
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `summary=Verified ${entry.game} L${entry.level} in ${entry.ticks} ticks (${entry.parts} parts)\n`);
+          '
+      - name: Commit updated leaderboard & label issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contraption_leaderboard.json
+          git diff --cached --quiet || (git commit -m "chore(leaderboard): ${{ steps.check.outputs.summary }}" && git push)
+          gh label create "verified-score" --color "10b981" --force || true
+          gh issue edit ${{ github.event.issue.number }} --add-label "verified-score"
+          gh issue comment ${{ github.event.issue.number }} --body "✅ **Deterministically Verified!** ${{ steps.check.outputs.summary }}"
+          gh issue close ${{ github.event.issue.number }}
